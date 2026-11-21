@@ -1,3 +1,10 @@
+// Copyright © 2003 Robert Burgess
+// Copyright © 2003-2026 Keith Packard and Bart Massey
+// All Rights Reserved.  This covers the tutorial's text, every .adoc
+// file; see the file COPYING in the top directory for licensing
+// information.  The cover photograph, nickle_obverse.jpg, is Slashme's,
+// under CC BY-SA 3.0, as the colophon at the end says.
+
 = Nickle Tutorial
 Robert Burgess; Keith Packard
 :title-logo-image: image:nickle_obverse.jpg[pdfwidth=5in, align=center]
@@ -88,3 +95,12 @@ include::advanced/concurrency.adoc[]
 include::advanced/continuations.adoc[]
 
 :leveloffset: 0
+
+[colophon]
+== Colophon
+
+The cover photograph, US Five Cent Coin 1979 Obverse, is by Slashme,
+from Wikimedia Commons,
+https://commons.wikimedia.org/wiki/File:US_Five_Cent_Coin_1979_Obverse.jpg,
+used under the Creative Commons Attribution-ShareAlike 3.0 Unported
+license, https://creativecommons.org/licenses/by-sa/3.0/.

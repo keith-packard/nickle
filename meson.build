@@ -10,7 +10,7 @@ project('nickle', 'c',
 	  'c_std=gnu23',
 	  'warning_level=2',
 	],
-	license : 'BSD',
+	license : 'MIT',
 	meson_version : '>= 1.0',
 	version: '2.116'
        )

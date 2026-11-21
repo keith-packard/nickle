@@ -1363,6 +1363,25 @@ Returns a pseudo-random number in the range \fI0..n-1\fP.
 Performs an efficient in-place true shuffle (c.f. Knuth) of
 the array a.
 .PP
+.IP AES
+The AES namespace, loaded with \fBautoload AES\fP, provides the
+Advanced Encryption Standard block cipher of FIPS 197.
+Keys are arrays of 16, 24 or 32 bytes (AES-128, AES-192 and AES-256);
+blocks are arrays of 16 bytes, each an int from 0 to 255.
+Only the block cipher is provided, not a mode of operation.
+\fBWarning:\fP this implementation is neither constant time nor
+fully validated, and should not be used in security-sensitive
+applications.  Its running time and memory accesses depend on the
+key and data, and it has been checked only against the examples in
+FIPS 197.
+.IP "AES::schedule function key_expansion(int[*] key)"
+Returns the key schedule for key.
+Raises invalid_argument if key is not 16, 24 or 32 bytes.
+.IP "int[16] function cipher(AES::schedule ks, int[*] block)"
+Returns the 16-byte block encrypted with the key schedule ks.
+.IP "int[16] function inv_cipher(AES::schedule ks, int[*] block)"
+Returns the 16-byte block decrypted with the key schedule ks.
+.PP
 .IP Command
 The Command namespace is used by the top-level commands
 as described below.  It is also occasionally useful in

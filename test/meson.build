@@ -97,6 +97,7 @@ tests = [
   'fputstest.5c',
   'sorttest.5c',
   'chacha_test.5c',
+  'aestest.5c',
   'manylocalstest.5c',
   'floatprectest.5c',
   'semcounttest.5c',

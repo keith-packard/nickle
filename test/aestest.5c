@@ -1,0 +1,125 @@
+/*
+ * Copyright © 2026 Keith Packard and Bart Massey.
+ * All Rights Reserved.  See the file COPYING in this directory
+ * for licensing information.
+ *
+ * Nickle test suite
+ *
+ * AES against the examples in FIPS 197: the S-box entries of
+ * §5.1.1, the key expansions of Appendix A, the cipher example of
+ * Appendix B and the example vectors of Appendix C.
+ */
+
+autoload AES
+
+exception wrong(string what, poly got, poly want);
+
+void
+check(string what, poly got, poly want)
+{
+    if (got ≠ want)
+        raise wrong(what, got, want);
+}
+
+int[*]
+hex(string s)
+    /* The bytes written in hex in s */
+{
+    return (int[String::length(s) ⫽ 2]) { [i] = string_to_integer(
+        String::substr(s, 2 * i, 2), 16) };
+}
+
+/* S-box entries given in §5.1.1 and Tables 4 and 6 */
+check("S-box 00", AES::SBOX[0x00], 0x63);
+check("S-box 53", AES::SBOX[0x53], 0xed);
+check("S-box ff", AES::SBOX[0xff], 0x16);
+check("inverse S-box 63", AES::INV_SBOX[0x63], 0x00);
+check("inverse S-box ed", AES::INV_SBOX[0xed], 0x53);
+for (int b = 0; b < 256; b++)
+    check(sprintf("S-box round trip %02x", b), AES::INV_SBOX[AES::SBOX[b]], b);
+
+/* Key expansion examples of Appendix A: first and last words */
+void
+check_expansion(string key, int first, int last, int rounds)
+{
+    AES::schedule ks = AES::key_expansion(hex(key));
+
+    check("rounds for " + key, ks.rounds, rounds);
+    check("words for " + key, dim(ks.w), 4 * (rounds + 1));
+    check("first word for " + key, ks.w[0], first);
+    check("last word for " + key, ks.w[dim(ks.w) - 1], last);
+}
+
+check_expansion("2b7e151628aed2a6abf7158809cf4f3c", 0x2b7e1516, 0xb6630ca6, 10);
+check_expansion("8e73b0f7da0e6452c810f32b809079e562f8ead2522c6b7b",
+                0x8e73b0f7, 0x01002202, 12);
+check_expansion(
+    "603deb1015ca71be2b73aef0857d77811f352c073b6108d72d9810a30914dff4",
+    0x603deb10, 0x706c631e, 14);
+
+/* A.1 also lists w[4], the first word expanded */
+check("A.1 w[4]",
+      AES::key_expansion(hex("2b7e151628aed2a6abf7158809cf4f3c")).w[4],
+      0xa0fafe17);
+
+/* Encrypt and decrypt one block, checking both directions */
+void
+check_cipher(string what, string key, string plain, string crypt)
+{
+    AES::schedule ks = AES::key_expansion(hex(key));
+
+    check(what + " cipher", AES::cipher(ks, hex(plain)), hex(crypt));
+    check(what + " inv_cipher", AES::inv_cipher(ks, hex(crypt)), hex(plain));
+}
+
+check_cipher(
+    "Appendix B", "2b7e151628aed2a6abf7158809cf4f3c",
+    "3243f6a8885a308d313198a2e0370734", "3925841d02dc09fbdc118597196a0b32");
+check_cipher(
+    "C.1 AES-128", "000102030405060708090a0b0c0d0e0f",
+    "00112233445566778899aabbccddeeff", "69c4e0d86a7b0430d8cdb78070b4c55a");
+check_cipher(
+    "C.2 AES-192", "000102030405060708090a0b0c0d0e0f1011121314151617",
+    "00112233445566778899aabbccddeeff", "dda97ca4864cdfe06eaf70a0ec0d7191");
+check_cipher(
+    "C.3 AES-256",
+    "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "00112233445566778899aabbccddeeff", "8ea2b7ca516745bfeafc49904b496089");
+
+/* Bad keys and blocks raise invalid_argument */
+bool
+rejects(void() f)
+{
+    try {
+        f();
+    } catch invalid_argument(string msg, int arg, poly val) {
+        return true;
+    }
+    return false;
+}
+
+void
+short_key()
+{
+    AES::key_expansion(hex("00010203"));
+}
+
+void
+non_byte_key()
+{
+    int[16] k = { 256, 0 ... };
+
+    AES::key_expansion(k);
+}
+
+void
+long_block()
+{
+    AES::schedule ks = AES::key_expansion(hex("000102030405060708090a0b0c0d0e0f"));
+
+    AES::cipher(ks, (int[17]) { 0 ... });
+}
+
+check("short key", rejects(short_key), true);
+check("non-byte key", rejects(non_byte_key), true);
+check("long block", rejects(long_block), true);

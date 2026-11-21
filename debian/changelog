@@ -1,3 +1,18 @@
+nickle (2.117) unstable; urgency=medium
+
+  * Remove the Rijndael example, whose NIST notice limited it to
+    non-commercial use, and add an AES library written from FIPS 197.
+  * Relicense list.5c from GPL-2 to MIT, like the rest of nickle.
+  * Move the license of math.5c's 4.3BSD log code to COPYING.BSD,
+    dropping the advertising clause as the University of California
+    permitted in 1999.
+  * debian/copyright: Name every copyright holder and license: the
+    Regents' BSD-3-clause code in math.5c, the Unicode data the ctype
+    tables are built from, Robert Burgess's tutorial text, and the
+    tutorial's cover photograph.
+
+ -- Keith Packard <keithp@keithp.com>  Sat, 21 Nov 2026 10:53:21 -0800
+
 nickle (2.116) unstable; urgency=medium
 
   * Fix pretty-printing of # comments.

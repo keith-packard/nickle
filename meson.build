@@ -12,10 +12,10 @@ project('nickle', 'c',
 	],
 	license : 'MIT',
 	meson_version : '>= 1.0',
-	version: '2.116'
+	version: '2.117'
        )
 
-release_date = '2026-11-20'
+release_date = '2026-11-21'
 
 prefix = get_option('prefix')
 include = prefix / get_option('includedir')

@@ -807,6 +807,7 @@ has_member      { return yylvalInts(HASMEMBER); }
 "⧺"             { return yylvalUtf8(INC); }
 "--"            { return yylvalInts(DEC); }
 "=="            { return yylvalInts(EQ); }
+"≡"             { return yylvalInts(EQ); }
 "!="            { return yylvalInts(NE); }
 "≠"             { return yylvalUtf8(NE); }
 "<"             { return yylvalInts(LT); }
